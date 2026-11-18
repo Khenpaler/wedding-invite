@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Wide and tall enough for the phone frame. A phone on its side is wide but short: no frame. */
+@custom-variant frame (@media (width >= 48rem) and (height >= 40rem));
+
+/* Cottagecore: cream paper, dark brown ink, terracotta accent. Every colour comes from here. */
+@theme {
+  --color-page: #fdf9f5;
+  --color-paper: #fdf9f5;
+  --color-paper-2: #f4ece3;
+  --color-ink: #362217;
+  --color-ink-muted: #6e5646;
+  --color-accent: #a6633c;
+  --color-rule: rgb(54 34 23 / 0.16);
+  --color-bezel: #1d1a18;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+  --font-body: var(--font-lora), Georgia, serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* The visible screen: the whole window on a phone, the phone frame on a desktop. */
+  --screen-h: 100dvh;
+}
+
+@media (width >= 48rem) and (height >= 40rem) {
+  :root {
+    --screen-h: min(852px, calc(100dvh - 9rem));
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 800ms var(--ease-out),
+    transform 800ms var(--ease-out);
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Save the date photo strip: one row drifting sideways, doubled so it loops without a seam. */
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.strip {
+  animation: strip 40s linear infinite;
+}
+
+/* The seal on the drawn envelope breathes softly until it is tapped. */
+@keyframes seal-glow {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.seal-glow {
+  animation: seal-glow 2.8s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/*
+ * The drawn envelope opening (Splash.tsx), 2.4 s in all: the seal and flowers shrink
+ * away, the closed flap folds up to its hinge, the open flap unfolds above it, then
+ * the letter rises out of the pocket. Transforms and opacity only.
+ */
+.env-seal,
+.env-flap-closed,
+.env-flap-open,
+.env-letter {
+  transform-box: view-box;
+}
+
+.env-seal {
+  transform-origin: 195px 500px;
+  transition:
+    transform 450ms var(--ease-out),
+    opacity 450ms ease-in;
+}
+
+.is-opening .env-seal {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.env-flap-closed,
+.env-flap-open {
+  transform-origin: 195px 280px;
+}
+
+.env-flap-closed {
+  transition: transform 350ms ease-in 350ms;
+}
+
+.is-opening .env-flap-closed {
+  transform: scaleY(0);
+}
+
+.env-flap-open {
+  transform: scaleY(0);
+  transition: transform 400ms ease-out 700ms;
+}
+
+.is-opening .env-flap-open {
+  transform: scaleY(-1);
+}
+
+.env-letter {
+  transition: transform 1100ms var(--ease-out) 1100ms;
+}
+
+.is-opening .env-letter {
+  transform: translateY(-190px);
+}
+
+/* Loader: the ring draws round and fades, again and again; the words breathe. */
+@keyframes loader-ring {
+  0% {
+    stroke-dasharray: 0 100;
+    opacity: 1;
+  }
+  70% {
+    stroke-dasharray: 100 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 100 0;
+    opacity: 0;
+  }
+}
+
+.loader-ring {
+  animation: loader-ring 1.8s var(--ease-out) infinite;
+  transform: rotate(-90deg);
+  transform-origin: 50px 50px;
+}
+
+@keyframes loader-text {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.loader-text {
+  animation: loader-text 1.8s ease-in-out infinite;
+}

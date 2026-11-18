@@ -1,0 +1,356 @@
+'use client'
+
+import type { ReactNode } from 'react'
+import { invitation } from '@/invitation'
+import { monthCells, monthName } from '@/lib/calendar'
+import { useCountdown } from '../hooks/useCountdown'
+import { buttonOutline, textLink } from '../classes'
+import PhotoSlot from '../PhotoSlot'
+import Reveal from '../Reveal'
+
+const { hero, names, welcome, calendar, polaroids, loveStory, schedule, dressCode, venue, saveTheDate, rsvp, entourage, details, contacts, faq, closing, countdown } =
+  invitation
+
+function Section({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
+  return (
+    <Reveal as="section" className={`px-6 py-14 text-center ${className}`}>
+      {title && <h2 className="mb-8 font-display text-4xl font-light leading-tight text-ink">{title}</h2>}
+      {children}
+    </Reveal>
+  )
+}
+
+/** A full-screen photo with the title over it. */
+function Cover({ photo, label, position, children }: { photo: string; label: string; position?: string; children: ReactNode }) {
+  return (
+    <section className="relative flex min-h-[var(--screen-h)] flex-col items-center justify-end overflow-hidden pb-20 text-center">
+      <PhotoSlot src={photo} label={label} position={position} aspect="" className="!absolute inset-0 !rounded-none !border-0" />
+      <div className="absolute inset-0 bg-linear-to-t from-ink/75 via-ink/20 to-transparent" />
+      <div className="relative px-6 text-paper">{children}</div>
+    </section>
+  )
+}
+
+export function Hero() {
+  return (
+    <Cover photo={hero.photo} label="Main photo">
+      <p className="font-display text-4xl font-light">{hero.titleTop}</p>
+      <p className="font-script text-6xl leading-tight">{hero.titleBottom}</p>
+      <p className="mt-4 text-sm tracking-[0.3em]">{hero.date}</p>
+    </Cover>
+  )
+}
+
+export function Names() {
+  return (
+    <Section>
+      <h1 className="font-script text-6xl leading-tight text-accent">{names.text}</h1>
+      <p className="mt-2 font-display text-xl uppercase tracking-[0.25em] text-ink-muted">{names.subtitle}</p>
+    </Section>
+  )
+}
+
+export function Welcome() {
+  return (
+    <Section title={welcome.title}>
+      <p className="mx-auto max-w-prose leading-relaxed text-ink-muted">{welcome.body}</p>
+    </Section>
+  )
+}
+
+export function Calendar() {
+  const cells = monthCells(calendar.year, calendar.month)
+  return (
+    <Section title={`${monthName(calendar.month)} ${calendar.year}`}>
+      <div className="mx-auto grid max-w-xs grid-cols-7 gap-y-2 text-sm">
+        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
+          <span key={i} className="pb-2 text-xs tracking-widest text-ink-muted">
+            {day}
+          </span>
+        ))}
+        {cells.map((day, i) => (
+          <span key={i} className="relative grid aspect-square place-items-center">
+            {day === calendar.day && (
+              <svg viewBox="0 0 24 24" className="absolute size-10 text-accent" fill="currentColor" aria-hidden="true">
+                <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.4 4.5 7 4.5c2.2 0 3.9 1.3 5 3 1.1-1.7 2.8-3 5-3 3.6 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" />
+              </svg>
+            )}
+            <span className={`relative ${day === calendar.day ? 'font-medium text-paper' : ''}`}>{day}</span>
+          </span>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Polaroids() {
+  const tilt = ['-rotate-6', 'rotate-3', '-rotate-2']
+  return (
+    <Section>
+      <div className="mx-auto flex max-w-sm justify-center">
+        {polaroids.map((photo, i) => (
+          <div key={i} className={`-mx-[3%] w-[38%] bg-white p-2 pb-8 shadow-lg first:mt-6 last:mt-10 ${tilt[i % tilt.length]}`}>
+            <PhotoSlot src={photo} label={`Photo ${i + 1}`} aspect="aspect-square" />
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function LoveStory() {
+  return (
+    <Section title={loveStory.title}>
+      <ol className="space-y-10 text-left">
+        {loveStory.chapters.map((chapter, i) => (
+          <li key={chapter.title} className={`flex items-center gap-4 ${i % 2 ? 'flex-row-reverse' : ''}`}>
+            <PhotoSlot src={chapter.photo} label={`Chapter ${i + 1}`} className="w-2/5 shrink-0" />
+            <div>
+              <h3 className="font-display text-2xl leading-tight text-accent">{chapter.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{chapter.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  )
+}
+
+export function Schedule() {
+  return (
+    <Section title={schedule.title} className="bg-paper-2">
+      <ol className="relative mx-auto max-w-sm space-y-8 border-l border-accent/40 pl-6 text-left">
+        {schedule.items.map((item) => (
+          <li key={item.label} className="relative">
+            <span className="absolute -left-[1.85rem] top-1.5 size-3 rounded-full bg-accent" aria-hidden="true" />
+            <p className="text-sm tracking-widest text-accent">{item.time}</p>
+            <h3 className="font-display text-2xl">{item.label}</h3>
+            <p className="text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  )
+}
+
+export function DressCode() {
+  return (
+    <Section title={dressCode.title}>
+      <p className="mx-auto max-w-prose leading-relaxed text-ink-muted">{dressCode.body}</p>
+      <div className="mt-10 space-y-12">
+        {dressCode.blocks.map((block) => (
+          <div key={block.audience}>
+            <h3 className="font-display text-2xl text-accent">{block.audience}</h3>
+            <ul className="mt-4 flex justify-center gap-2" aria-label={`${block.audience} colours`}>
+              {block.colors.map((color) => (
+                <li key={color} className="size-9 rounded-full border border-rule" style={{ background: color }} />
+              ))}
+            </ul>
+            <dl className="mt-5 space-y-2 text-sm leading-relaxed">
+              <div>
+                <dt className="inline font-medium">Women: </dt>
+                <dd className="inline text-ink-muted">{block.women}</dd>
+              </div>
+              <div>
+                <dt className="inline font-medium">Men: </dt>
+                <dd className="inline text-ink-muted">{block.men}</dd>
+              </div>
+            </dl>
+            <PhotoSlot src={block.photo} label={`${block.audience} outfit ideas`} aspect="aspect-[4/3]" className="mt-5" />
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Venues() {
+  return (
+    <Section title={venue.title} className="bg-paper-2">
+      <div className="space-y-12">
+        {venue.venues.map((place) => (
+          <div key={place.label}>
+            <p className="text-sm uppercase tracking-[0.25em] text-accent">{place.label}</p>
+            <h3 className="mt-1 font-display text-2xl">{place.name}</h3>
+            <p className="text-sm text-ink-muted">{place.time}</p>
+            <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" className="group mt-4 block" tabIndex={-1} aria-hidden="true">
+              <PhotoSlot src={place.photo} label={`${place.name}`} aspect="aspect-[4/3]" zoom />
+            </a>
+            <p className="mt-4 text-sm leading-relaxed text-ink-muted">{place.address}</p>
+            <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" className={`mt-4 ${buttonOutline}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons/google-maps.svg" alt="" width="12" height="17" />
+              Open in Google Maps
+            </a>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function SaveTheDate() {
+  const row = [...saveTheDate.photos, ...saveTheDate.photos]
+  return (
+    <Section title={saveTheDate.title} className="!px-0">
+      <p className="-mt-4 mb-8 px-6 text-ink-muted">{saveTheDate.subtitle}</p>
+      <div className="group overflow-hidden" tabIndex={0} aria-label="Photo strip: hover or focus to pause">
+        <div className="strip flex w-max gap-3 group-hover:[animation-play-state:paused] group-focus:[animation-play-state:paused]">
+          {row.map((photo, i) => (
+            <PhotoSlot key={i} src={photo} label={`Photo ${(i % saveTheDate.photos.length) + 1}`} className="w-36 shrink-0" />
+          ))}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+export function Rsvp() {
+  return (
+    <Section title={rsvp.heading} className="bg-paper-2">
+      <p className="mx-auto max-w-prose leading-relaxed text-ink-muted">{rsvp.description}</p>
+      <p className="mt-4 text-sm tracking-widest text-accent">Please reply by {rsvp.deadline}</p>
+      <p className="mt-6 inline-flex items-center gap-2 text-sm text-ink-muted">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icons/google-forms.svg" alt="" width="13" height="18" />
+        Replies go through Google Forms
+      </p>
+      {rsvp.formEmbedUrl ? (
+        <>
+          <iframe
+            src={rsvp.formEmbedUrl}
+            title="RSVP form"
+            loading="lazy"
+            className="mt-6 w-full rounded-lg border border-rule bg-white"
+            style={{ height: rsvp.formHeight }}
+          />
+          <a href={rsvp.formEmbedUrl.replace('?embedded=true', '')} target="_blank" rel="noopener noreferrer" className={`mt-4 inline-block text-sm ${textLink}`}>
+            Form not showing? Open it in a new tab
+          </a>
+        </>
+      ) : (
+        <div className="mt-6 grid h-64 place-items-center rounded-md border border-dashed border-rule px-6 text-sm text-ink-muted">
+          Google Form goes here. Paste its embed link into rsvp.formEmbedUrl in src/invitation.ts.
+        </div>
+      )}
+    </Section>
+  )
+}
+
+export function Entourage() {
+  return (
+    <Section title={entourage.title}>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8">
+        {entourage.groups.map((group) => (
+          <div key={group.title} className={group.members.length > 2 ? 'col-span-2' : ''}>
+            <h3 className="text-xs uppercase tracking-[0.2em] text-accent">{group.title}</h3>
+            <ul className={`mt-2 space-y-1 font-display text-lg ${group.members.length > 2 ? 'grid grid-cols-2 gap-x-4' : ''}`}>
+              {group.members.map((member) => (
+                <li key={member}>{member}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Details() {
+  return (
+    <Section title={details.title} className="bg-paper-2">
+      <div className="space-y-8">
+        {details.items.map((item) => (
+          <div key={item.title}>
+            <h3 className="text-sm uppercase tracking-[0.25em] text-accent">{item.title}</h3>
+            <p className="mt-2 leading-relaxed text-ink-muted">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Contacts() {
+  return (
+    <Section title={contacts.title}>
+      <p className="text-ink-muted">{contacts.body}</p>
+      <ul className="mt-6 space-y-4">
+        {contacts.phones.map((person) => (
+          <li key={person.name}>
+            <p className="font-display text-2xl">{person.name}</p>
+            <a href={`tel:${person.number.replace(/\s/g, '')}`} className={textLink}>
+              {person.number}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
+export function Faq() {
+  return (
+    <Section title={faq.title} className="bg-paper-2">
+      <div className="divide-y divide-rule text-left">
+        {faq.items.map((item) => (
+          <details key={item.question} className="group py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-2xl leading-tight">
+              {item.question}
+              <span className="text-accent transition-transform group-open:rotate-45" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Closing() {
+  return (
+    <Cover photo={closing.photo} label="Closing photo" position="45% 50%">
+      <p className="font-display text-2xl font-light">{closing.title}</p>
+      <p className="mt-2 font-script text-5xl">{closing.names}</p>
+      <p className="mt-3 text-sm tracking-[0.3em]">{closing.date}</p>
+    </Cover>
+  )
+}
+
+export function CountdownSection() {
+  const left = useCountdown(countdown.target)
+  const units = left
+    ? [
+        ['Days', left.days],
+        ['Hours', left.hours],
+        ['Minutes', left.minutes],
+        ['Seconds', left.seconds],
+      ]
+    : []
+  return (
+    <Section>
+      <div className="flex justify-center gap-5" aria-live="off">
+        {units.map(([label, value]) => (
+          <div key={label}>
+            <p className="font-display text-4xl tabular-nums">{String(value).padStart(2, '0')}</p>
+            <p className="text-xs uppercase tracking-widest text-ink-muted">{label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 font-script text-3xl text-accent">{countdown.label}</p>
+    </Section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="px-6 pb-24 text-center text-xs leading-relaxed text-ink-muted">
+      <a href="/photos/CREDITS.md" className={textLink}>
+        Photographs via Wikimedia Commons
+      </a>{' '}
+      · Google Maps and Google Forms are trademarks of Google LLC.
+    </footer>
+  )
+}

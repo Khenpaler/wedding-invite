@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: serve the static export (npm run build writes out/). No server code.
+  // With this file present, wrangler skips its Next.js auto-setup, which does not support
+  // `output: "export"`.
+  "name": "wedding-invite",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

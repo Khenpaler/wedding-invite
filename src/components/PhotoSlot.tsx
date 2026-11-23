@@ -11,6 +11,8 @@ interface PhotoSlotProps {
   position?: string
   /** Inside a link: zoom a little on hover. */
   zoom?: boolean
+  /** Makes the photo a button, e.g. to show it full size. */
+  onOpen?: () => void
   className?: string
 }
 
@@ -18,20 +20,24 @@ interface PhotoSlotProps {
  * A picture, or the blank frame where one will go. The frame is the same size
  * as the picture would be, so the page does not jump when a photo is added.
  */
-export default function PhotoSlot({ src, label, aspect = 'aspect-[4/5]', position, zoom = false, className = '' }: PhotoSlotProps) {
+export default function PhotoSlot({ src, label, aspect = 'aspect-[4/5]', position, zoom = false, onOpen, className = '' }: PhotoSlotProps) {
   if (src) {
+    const Frame = onOpen ? 'button' : 'figure'
     return (
-      <figure className={`overflow-hidden rounded-md bg-paper-2 ${aspect} ${className}`}>
+      <Frame
+        {...(onOpen && { type: 'button' as const, onClick: onOpen, 'aria-label': `${label}: view full size` })}
+        className={`block overflow-hidden rounded-md bg-paper-2 ${onOpen ? 'group w-full cursor-zoom-in' : ''} ${aspect} ${className}`}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
           alt={label}
           loading="lazy"
           decoding="async"
-          className={`size-full object-cover ${zoom ? photoZoom : ''}`}
+          className={`size-full object-cover ${zoom || onOpen ? photoZoom : ''}`}
           style={position ? { objectPosition: position } : undefined}
         />
-      </figure>
+      </Frame>
     )
   }
 

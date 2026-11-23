@@ -3,12 +3,11 @@
  *
  * Pictures: put files in public/photos/ and write their path, e.g. "/photos/hero.jpg".
  * An empty string ("") shows a blank frame of the same shape, so you can see where it goes.
- * Every name, date and number below is a placeholder. The photos are free CC0 stand-ins
- * (sources in public/photos/CREDITS.md): replace them with the couple's own.
+ * Every name, date and number below is a placeholder unless the couple has supplied it.
  */
 
 export const invitation = {
-  eventName: 'Juan and Maria Wedding',
+  eventName: 'Migs and Fredch Wedding',
 
   // The cover the guest sees first. `image` is the still picture (envelope, flowers).
   // `video` is optional: it plays once after the tap (an envelope opening, a seal reveal),
@@ -34,7 +33,7 @@ export const invitation = {
     date: '02.14.2027',
   },
 
-  names: { text: 'Juan & Maria', subtitle: 'are getting married' },
+  names: { text: 'Migs & Fredch', subtitle: 'are getting married' },
 
   welcome: {
     title: 'Join Our Celebration',
@@ -44,14 +43,13 @@ export const invitation = {
   // month is 1–12.
   calendar: { year: 2027, month: 2, day: 14 },
 
-  polaroids: ['/photos/polaroid-1.webp', '/photos/polaroid-2.webp', '/photos/polaroid-3.webp'],
+  polaroids: ['/photos/polaroid-1.webp', '/photos/polaroid-2.webp'],
 
   loveStory: {
     title: 'Our Love Story',
     chapters: [
       { title: 'How We Met', body: 'Write how you met here: where it was, who said hello first.', photo: '/photos/story-1.webp' },
       { title: 'The Years Between', body: 'A few lines about growing together: the places, the jobs, the family.', photo: '/photos/story-2.webp' },
-      { title: 'The Question', body: 'Where and how the proposal happened, and what comes next.', photo: '/photos/story-3.webp' },
     ],
   },
 
@@ -68,20 +66,19 @@ export const invitation = {
   dressCode: {
     title: 'Attire & Color Motif',
     body: 'We would love to see you in your formal attire. We encourage you to dress in our wedding colors.',
+    photo: '/photos/attire.webp',
     blocks: [
       {
         audience: 'Entourage',
         women: 'Formal long dress in our earthy palette.',
         men: 'Barong Tagalog with dark trousers.',
         colors: ['#e8d8c8', '#c8ad8d', '#9e7b5d', '#a6633c', '#4a2e1b'],
-        photo: '/photos/outfit-entourage.webp',
       },
       {
         audience: 'Guests',
         women: 'Cocktail or long dress in our palette.',
         men: 'Long-sleeve polo or dress shirt with slacks.',
         colors: ['#e8d8c8', '#c8ad8d', '#9e7b5d', '#a6633c'],
-        photo: '/photos/outfit-guests.webp',
       },
     ],
   },
@@ -91,20 +88,21 @@ export const invitation = {
     venues: [
       {
         label: 'Ceremony',
-        name: 'Church Name',
-        address: 'Street, Barangay, City, Province',
+        name: "Kingdom Hall of Jehovah's Witnesses",
+        address: 'Cagayan de Oro City, Misamis Oriental',
         time: '2:00 PM',
         photo: '/photos/venue-ceremony.webp',
         // Paste the "Share" link from Google Maps here.
-        mapUrl: 'https://maps.google.com/?q=Manila+Cathedral',
+        mapUrl:
+          'https://www.google.com/maps/place/Kingdom+Hall+of+Jehovah%E2%80%99s+Witnesses/@8.4588723,124.6436885,14z/data=!4m10!1m2!2m1!1skingdom+of+hall+jehovah+witness!3m6!1s0x32ffed59cf0f34a1:0x16f3a5a3e28b3db5!8m2!3d8.4749346!4d124.6875551!15sCh9raW5nZG9tIG9mIGhhbGwgamVob3ZhaCB3aXRuZXNzkgEXamVob3ZhaHNfd2l0bmVzc19jaHVyY2jgAQA!16s%2Fg%2F1pzxw73mp',
       },
       {
         label: 'Reception',
-        name: 'Reception Venue',
-        address: 'Street, Barangay, City, Province',
+        name: 'Pearlmont Hotel',
+        address: 'Limketkai Drive, Cagayan de Oro City, Misamis Oriental',
         time: '6:00 PM',
         photo: '/photos/venue-reception.webp',
-        mapUrl: 'https://maps.google.com/?q=Intramuros+Manila',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Pearlmont+Hotel+Limketkai+Drive+Cagayan+de+Oro',
       },
     ],
   },
@@ -112,7 +110,7 @@ export const invitation = {
   saveTheDate: {
     title: 'Save The Date',
     subtitle: "We can't wait to celebrate with you.",
-    photos: ['/photos/save-1.webp', '/photos/save-2.webp', '/photos/save-3.webp', '/photos/save-4.webp', '/photos/save-5.webp'],
+    photos: Array.from({ length: 9 }, (_, i) => `/photos/save-${i + 1}.webp`),
   },
 
   rsvp: {
@@ -157,8 +155,8 @@ export const invitation = {
     title: 'Contacts',
     body: 'For any questions about our wedding, please reach out to us.',
     phones: [
-      { name: 'Bride Name', number: '0900 000 0000' },
-      { name: 'Groom Name', number: '0900 000 0001' },
+      { name: 'Freddylin Tan-tan', number: '0900 000 0000' },
+      { name: 'GregoMiguel Pantanosas', number: '0900 000 0001' },
     ],
   },
 
@@ -173,7 +171,7 @@ export const invitation = {
 
   closing: {
     title: 'We cannot wait to celebrate with you!',
-    names: 'Juan & Maria',
+    names: 'Migs & Fredch',
     date: '02.14.2027',
     photo: '/photos/closing.webp',
   },

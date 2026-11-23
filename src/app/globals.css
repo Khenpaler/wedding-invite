@@ -79,15 +79,21 @@ body {
   }
 }
 
-/* Save the date photo strip: one row drifting sideways, doubled so it loops without a seam. */
-@keyframes strip {
-  to {
-    transform: translateX(-50%);
+/* The page behind a full-size photo does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Save the date: the arrow under the card pile nudges right, showing which way to swipe. */
+@keyframes swipe-hint {
+  50% {
+    transform: translateX(6px);
   }
 }
 
-.strip {
-  animation: strip 40s linear infinite;
+.swipe-hint {
+  display: inline-block;
+  animation: swipe-hint 1.4s ease-in-out infinite;
 }
 
 /* The seal on the drawn envelope breathes softly until it is tapped. */

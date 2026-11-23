@@ -1,12 +1,14 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { invitation } from '@/invitation'
 import { monthCells, monthName } from '@/lib/calendar'
 import { useCountdown } from '../hooks/useCountdown'
 import { buttonOutline, textLink } from '../classes'
+import Lightbox from '../Lightbox'
 import PhotoSlot from '../PhotoSlot'
 import Reveal from '../Reveal'
+import SwipeDeck from '../SwipeDeck'
 
 const { hero, names, welcome, calendar, polaroids, loveStory, schedule, dressCode, venue, saveTheDate, rsvp, entourage, details, contacts, faq, closing, countdown } =
   invitation
@@ -85,33 +87,41 @@ export function Calendar() {
 
 export function Polaroids() {
   const tilt = ['-rotate-6', 'rotate-3', '-rotate-2']
+  const [shown, setShown] = useState<number | null>(null)
   return (
     <Section>
-      <div className="mx-auto flex max-w-sm justify-center">
+      <div className="mx-auto flex justify-center">
         {polaroids.map((photo, i) => (
-          <div key={i} className={`-mx-[3%] w-[38%] bg-white p-2 pb-8 shadow-lg first:mt-6 last:mt-10 ${tilt[i % tilt.length]}`}>
-            <PhotoSlot src={photo} label={`Photo ${i + 1}`} aspect="aspect-square" />
+          <div
+            key={i}
+            className={`-mx-[2%] w-[52%] bg-white p-2 pb-10 shadow-lg transition-transform duration-300 ease-out first:mt-4 last:mt-12 hover:z-10 hover:scale-105 hover:rotate-0 ${tilt[i % tilt.length]}`}
+          >
+            <PhotoSlot src={photo} label={`Photo ${i + 1}`} aspect="aspect-[4/5]" onOpen={() => setShown(i)} />
           </div>
         ))}
       </div>
+      <Lightbox photos={polaroids} index={shown} onChange={setShown} label="Photo" />
     </Section>
   )
 }
 
 export function LoveStory() {
+  const [shown, setShown] = useState<number | null>(null)
+  const photos = loveStory.chapters.map((chapter) => chapter.photo)
   return (
     <Section title={loveStory.title}>
-      <ol className="space-y-10 text-left">
+      <ol className="space-y-12 text-left">
         {loveStory.chapters.map((chapter, i) => (
-          <li key={chapter.title} className={`flex items-center gap-4 ${i % 2 ? 'flex-row-reverse' : ''}`}>
-            <PhotoSlot src={chapter.photo} label={`Chapter ${i + 1}`} className="w-2/5 shrink-0" />
-            <div>
+          <li key={chapter.title}>
+            <PhotoSlot src={chapter.photo} label={chapter.title} aspect="aspect-[5/4]" position="center 30%" onOpen={() => setShown(i)} className="shadow-lg" />
+            <div className="mt-5">
               <h3 className="font-display text-2xl leading-tight text-accent">{chapter.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{chapter.body}</p>
             </div>
           </li>
         ))}
       </ol>
+      <Lightbox photos={photos} index={shown} onChange={setShown} label={loveStory.title} />
     </Section>
   )
 }
@@ -134,9 +144,12 @@ export function Schedule() {
 }
 
 export function DressCode() {
+  const [shown, setShown] = useState<number | null>(null)
   return (
     <Section title={dressCode.title}>
       <p className="mx-auto max-w-prose leading-relaxed text-ink-muted">{dressCode.body}</p>
+      <PhotoSlot src={dressCode.photo} label="Attire and colour motif" aspect="aspect-[3/2]" onOpen={() => setShown(0)} className="mt-8 shadow-lg" />
+      <Lightbox photos={[dressCode.photo]} index={shown} onChange={setShown} label="Attire and colour motif" />
       <div className="mt-10 space-y-12">
         {dressCode.blocks.map((block) => (
           <div key={block.audience}>
@@ -156,7 +169,6 @@ export function DressCode() {
                 <dd className="inline text-ink-muted">{block.men}</dd>
               </div>
             </dl>
-            <PhotoSlot src={block.photo} label={`${block.audience} outfit ideas`} aspect="aspect-[4/3]" className="mt-5" />
           </div>
         ))}
       </div>
@@ -165,17 +177,16 @@ export function DressCode() {
 }
 
 export function Venues() {
+  const [shown, setShown] = useState<number | null>(null)
   return (
     <Section title={venue.title} className="bg-paper-2">
       <div className="space-y-12">
-        {venue.venues.map((place) => (
+        {venue.venues.map((place, i) => (
           <div key={place.label}>
             <p className="text-sm uppercase tracking-[0.25em] text-accent">{place.label}</p>
             <h3 className="mt-1 font-display text-2xl">{place.name}</h3>
             <p className="text-sm text-ink-muted">{place.time}</p>
-            <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" className="group mt-4 block" tabIndex={-1} aria-hidden="true">
-              <PhotoSlot src={place.photo} label={`${place.name}`} aspect="aspect-[4/3]" zoom />
-            </a>
+            <PhotoSlot src={place.photo} label={place.name} aspect="aspect-[4/3]" onOpen={() => setShown(i)} className="mt-4 shadow-lg" />
             <p className="mt-4 text-sm leading-relaxed text-ink-muted">{place.address}</p>
             <a href={place.mapUrl} target="_blank" rel="noopener noreferrer" className={`mt-4 ${buttonOutline}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -185,22 +196,18 @@ export function Venues() {
           </div>
         ))}
       </div>
+      <Lightbox photos={venue.venues.map((place) => place.photo)} index={shown} onChange={setShown} label="Venue" />
     </Section>
   )
 }
 
 export function SaveTheDate() {
-  const row = [...saveTheDate.photos, ...saveTheDate.photos]
+  const [shown, setShown] = useState<number | null>(null)
   return (
-    <Section title={saveTheDate.title} className="!px-0">
-      <p className="-mt-4 mb-8 px-6 text-ink-muted">{saveTheDate.subtitle}</p>
-      <div className="group overflow-hidden" tabIndex={0} aria-label="Photo strip: hover or focus to pause">
-        <div className="strip flex w-max gap-3 group-hover:[animation-play-state:paused] group-focus:[animation-play-state:paused]">
-          {row.map((photo, i) => (
-            <PhotoSlot key={i} src={photo} label={`Photo ${(i % saveTheDate.photos.length) + 1}`} className="w-36 shrink-0" />
-          ))}
-        </div>
-      </div>
+    <Section title={saveTheDate.title}>
+      <p className="-mt-4 mb-8 text-ink-muted">{saveTheDate.subtitle}</p>
+      <SwipeDeck photos={saveTheDate.photos} label="Photo" onOpen={setShown} />
+      <Lightbox photos={saveTheDate.photos} index={shown} onChange={setShown} label="Save the date photo" />
     </Section>
   )
 }
@@ -347,10 +354,7 @@ export function CountdownSection() {
 export function Footer() {
   return (
     <footer className="px-6 pb-24 text-center text-xs leading-relaxed text-ink-muted">
-      <a href="/photos/CREDITS.md" className={textLink}>
-        Photographs via Wikimedia Commons
-      </a>{' '}
-      · Google Maps and Google Forms are trademarks of Google LLC.
+      Google Maps and Google Forms are trademarks of Google LLC.
     </footer>
   )
 }

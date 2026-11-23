@@ -1,19 +1,17 @@
 # Music credits
 
-## song.mp3 (placeholder)
+## song.mp3
 
-"Air on the G String" (from Orchestral Suite No. 3 in D major, BWV 1068)
+"Can't Help Falling in Love", performed by Daniel Padilla.
 
-- Composition: Johann Sebastian Bach (died 1750): public domain.
-- Performance: United States Air Force Strings, conducted by Keith H. Bland, from the album
-  "Collage", recorded May 2000 at the US Air Force Band Recording Facility. A work of the
-  United States federal government: public domain. No permission or credit is required.
-- Source: https://commons.wikimedia.org/wiki/File:Air.ogg (license: PD-USGov-Military-Air_Force
-  for the performance, PD-old for the composition).
-- Changes: converted from Ogg Vorbis to MP3 (112 kbps). The recording's 4.2 seconds of silence at
-  the start and 4.7 seconds at the end were trimmed so it loops without a gap, and a 0.4 second
-  fade in and a 2.5 second fade out were added. Nothing else.
+- Composition: Hugo Peretti, Luigi Creatore and George David Weiss (1961). Copyrighted.
+- Recording: Daniel Padilla's version. Copyrighted.
+- Source: an MP3 supplied by the site owner, taken from the song's music video.
+- Changes: the 2 seconds of silence at the start and the music video's ending after 3:37 were
+  cut, then a 0.4 second fade in and a 2.5 second fade out were added so it loops cleanly.
+  Re-encoded at 112 kbps. Nothing else.
 
-This is the demo's track only. A real client chooses their own music. Before putting any other
-track here, check that you have the right to use it on a public page: a song from a streaming
-service or an album is not yours to publish, even if you can play it.
+This recording is not licensed for public use by this project. Before the site goes public,
+get permission from the rights holders (label and publisher), or replace it with a licensed or
+public-domain track. The previous placeholder, Bach's "Air on the G String" (public domain),
+is in this repository's git history.

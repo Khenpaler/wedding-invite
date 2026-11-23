@@ -4,6 +4,12 @@ import { useEffect, useRef, useState } from 'react'
 
 /** Fired by the "Open Invitation" tap: the one moment a browser lets music start. */
 export const OPEN_EVENT = 'wedding:open'
+/** Fired when the opening (video or envelope) is over and the invitation shows. */
+export const INTRO_DONE_EVENT = 'wedding:intro-done'
+
+/** Volume while the guest reads the invitation, after the opening plays at full volume. */
+const READING_VOLUME = 0.35
+const LOWER_OVER_S = 1.5
 
 interface MusicPlayerProps {
   src: string
@@ -19,10 +25,13 @@ interface MusicPlayerProps {
 export default function MusicPlayer({ src, visible }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const pausedByGuest = useRef(false)
+  // Volume goes through Web Audio: iPhones ignore an <audio> element's own volume.
+  const gainRef = useRef<GainNode | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
 
   const play = async (): Promise<boolean> => {
     try {
+      await (gainRef.current?.context as AudioContext | undefined)?.resume()
       await audioRef.current?.play()
       setIsPlaying(true)
       return true
@@ -43,6 +52,19 @@ export default function MusicPlayer({ src, visible }: MusicPlayerProps) {
 
     const onTap = async () => {
       if (pausedByGuest.current) return
+      // Set up inside the tap, the one moment a browser lets audio start. Once only: an
+      // element can be routed into Web Audio a single time.
+      const audio = audioRef.current
+      if (audio && !gainRef.current && 'AudioContext' in window) {
+        try {
+          const ctx = new AudioContext()
+          const gain = ctx.createGain()
+          ctx.createMediaElementSource(audio).connect(gain).connect(ctx.destination)
+          gainRef.current = gain
+        } catch {
+          // No Web Audio: play as is; lowering falls back to audio.volume.
+        }
+      }
       if (await play()) return
 
       // Some browsers refuse the first attempt. Try once more on the guest's next
@@ -54,9 +76,23 @@ export default function MusicPlayer({ src, visible }: MusicPlayerProps) {
       window.addEventListener('pointerdown', retry, { once: true })
     }
 
+    const lower = () => {
+      const gain = gainRef.current
+      if (!gain) {
+        if (audioRef.current) audioRef.current.volume = READING_VOLUME
+        return
+      }
+      const now = gain.context.currentTime
+      gain.gain.cancelScheduledValues(now)
+      gain.gain.setValueAtTime(gain.gain.value, now)
+      gain.gain.linearRampToValueAtTime(READING_VOLUME, now + LOWER_OVER_S)
+    }
+
     window.addEventListener(OPEN_EVENT, onTap)
+    window.addEventListener(INTRO_DONE_EVENT, lower)
     return () => {
       window.removeEventListener(OPEN_EVENT, onTap)
+      window.removeEventListener(INTRO_DONE_EVENT, lower)
       stopRetrying()
     }
   }, [])

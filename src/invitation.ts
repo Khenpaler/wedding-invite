@@ -13,8 +13,8 @@ export const invitation = {
   // `video` is optional: it plays once after the tap (an envelope opening, a seal reveal),
   // then the invitation shows (cut off after 15 seconds). Leave both empty for the drawn envelope.
   splash: {
-    image: '',
-    video: '',
+    image: '/intro-cover.jpg',
+    video: '/intro.mp4',
     buttonLabel: 'Open Invitation',
     // Played as the drawn envelope opens. Empty: a soft paper slide made in the browser.
     // 'none': no sound (the music still starts).

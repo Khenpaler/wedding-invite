@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { OPEN_EVENT } from '../MusicPlayer'
+import { INTRO_DONE_EVENT, OPEN_EVENT } from '../MusicPlayer'
 import { playPaperSound } from '../paper-sound'
 
 type Stage = 'closed' | 'opening' | 'playing' | 'fading' | 'gone'
 
-const FADE_MS = 900
+// The cover dissolves slowly into the invitation after the opening.
+const FADE_MS = 2500
 // If the opening video stalls, do not keep the guest waiting longer than this.
 const VIDEO_MAX_MS = 15000
 const VIDEO_START_MS = 4000
@@ -23,10 +24,16 @@ export const useSplash = (hasVideo: boolean, openingMs: number, sound: string, o
   // The video failed to load before the tap: open without it. (An error before hydration
   // is missed by onError, hence also video.error below.)
   const videoBroken = useRef(false)
+  const announcedDone = useRef(false)
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const fade = () => {
+    // The music player lowers the volume now. Once: the video's end and the safety timer can both call fade().
+    if (!announcedDone.current) {
+      announcedDone.current = true
+      window.dispatchEvent(new Event(INTRO_DONE_EVENT))
+    }
     setStage((now) => (now === 'fading' || now === 'gone' ? now : 'fading'))
     timers.current.push(window.setTimeout(() => setStage('gone'), FADE_MS))
   }

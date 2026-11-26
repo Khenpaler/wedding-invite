@@ -1,21 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { startTransition, useState } from 'react'
 import { invitation } from '@/invitation'
 import { useAssetsReady } from './hooks/useAssetsReady'
 import Loader from './Loader'
 import MusicPlayer from './MusicPlayer'
 import Splash from './Splash'
+import Tour from './Tour'
 import {
   Calendar,
   Closing,
   Contacts,
-  CountdownSection,
   Details,
   DressCode,
   Entourage,
   Faq,
-  Footer,
   Hero,
   LoveStory,
   Names,
@@ -40,29 +39,52 @@ export default function InvitationApp() {
     <>
       <Loader initials={initials} done={ready} />
       {invitation.music && <MusicPlayer src={invitation.music} visible={isOpen} />}
-      <Splash {...invitation.splash} initials={initials} names={invitation.names.text} date={invitation.hero.date} onOpen={() => setIsOpen(true)} />
+      <Tour visible={isOpen} />
+      <Splash {...invitation.splash} initials={initials} names={invitation.names.text} date={invitation.hero.date} onOpen={() => startTransition(() => setIsOpen(true))} />
 
-      {/* Mounted on the tap, so the scroll-in animations start when the guest can see them. */}
+      {/* Mounted on the tap, so the scroll-in animations start when the guest can see them.
+          As a transition: React builds it in slices, so the video and music start first. */}
       {isOpen && (
         <div className="bg-paper">
           <Hero />
           <Names />
           <Welcome />
-          <Calendar />
+          {/* tour-* ids are the stops in Tour.tsx. */}
+          <div id="tour-date">
+            <Calendar />
+          </div>
           <Polaroids />
-          <LoveStory />
-          <Schedule />
-          <DressCode />
-          <Venues />
-          <SaveTheDate />
-          <Rsvp />
-          <Entourage />
-          <Details />
-          <Contacts />
-          <Faq />
-          <Closing />
-          <CountdownSection />
-          <Footer />
+          <div id="tour-story">
+            <LoveStory />
+          </div>
+          <div id="tour-schedule">
+            <Schedule />
+          </div>
+          <div id="tour-attire">
+            <DressCode />
+          </div>
+          <div id="tour-venues">
+            <Venues />
+          </div>
+          <div id="tour-photos">
+            <SaveTheDate />
+          </div>
+          <div id="tour-entourage">
+            <Entourage />
+          </div>
+          <div id="tour-details">
+            <Details />
+            <Contacts />
+          </div>
+          <div id="tour-faq">
+            <Faq />
+          </div>
+          <div id="tour-rsvp">
+            <Rsvp />
+          </div>
+          <div id="tour-closing">
+            <Closing />
+          </div>
         </div>
       )}
     </>

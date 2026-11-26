@@ -45,7 +45,9 @@ export default function Splash({ image, video, buttonLabel, sound, initials, nam
           preload="auto"
           onEnded={fade}
           onError={onVideoError}
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${stage === 'closed' ? 'opacity-0' : 'opacity-100'}`}
+          // Always shown: until it plays it displays its poster (the cover picture), so the
+          // first frame appears the instant play() starts, with no fade to wait for.
+          className="absolute inset-0 size-full object-cover"
         />
       )}
 

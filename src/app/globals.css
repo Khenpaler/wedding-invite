@@ -58,21 +58,38 @@ body {
   }
 }
 
-.reveal {
+/*
+ * Each item in a section rises in one after another; the section's own background stays.
+ * `transform`, not `translate`: Tailwind's hover lifts use `translate`, so both still work.
+ */
+.reveal > * {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
-    opacity 800ms var(--ease-out),
-    transform 800ms var(--ease-out);
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
 }
 
-.reveal.is-shown {
+.reveal.is-shown > * {
   opacity: 1;
   transform: none;
 }
 
+.reveal.is-shown > :nth-child(2) {
+  transition-delay: 120ms;
+}
+.reveal.is-shown > :nth-child(3) {
+  transition-delay: 240ms;
+}
+.reveal.is-shown > :nth-child(4) {
+  transition-delay: 360ms;
+}
+.reveal.is-shown > :nth-child(n + 5) {
+  transition-delay: 480ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal > * {
     opacity: 1;
     transform: none;
     transition: none;
@@ -107,6 +124,14 @@ html:has(dialog[open]) {
   animation: seal-glow 2.8s ease-in-out infinite;
   transform-origin: center;
   transform-box: fill-box;
+}
+
+/* The tour bubble (Tour.tsx) pops out from its button. */
+@keyframes tour-hint {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.95);
+  }
 }
 
 /*

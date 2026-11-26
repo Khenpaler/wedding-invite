@@ -12,8 +12,8 @@ interface RevealProps {
 }
 
 /**
- * Fades its content in, once, as it scrolls into view. Only opacity and a short rise
- * move. It starts to show when its top edge is a little way up the screen (not when
+ * Fades its content in, item by item, each time it scrolls into view. Only opacity and a
+ * short rise move. It starts to show when its top edge is a little way up the screen (not when
  * a fraction of it is visible), so a section taller than the screen still appears.
  * With reduced motion it is simply there; see .reveal in globals.css.
  */
@@ -31,12 +31,10 @@ export default function Reveal({ as = 'div', className = '', delayMs = 0, childr
       return () => clearTimeout(now)
     }
 
+    // Hides again once off screen, so the fade replays each visit (and on every tour stop).
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShown(true)
-          observer.disconnect()
-        }
+        setShown(entries.some((entry) => entry.isIntersecting))
       },
       { threshold: 0, rootMargin: '0px 0px -64px 0px' }
     )

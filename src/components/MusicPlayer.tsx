@@ -31,8 +31,10 @@ export default function MusicPlayer({ src, visible }: MusicPlayerProps) {
 
   const play = async (): Promise<boolean> => {
     try {
-      await (gainRef.current?.context as AudioContext | undefined)?.resume()
+      // Both at once: waiting for resume() before play() made the music start late.
+      const resumed = (gainRef.current?.context as AudioContext | undefined)?.resume()
       await audioRef.current?.play()
+      await resumed
       setIsPlaying(true)
       return true
     } catch {

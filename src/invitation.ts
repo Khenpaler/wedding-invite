@@ -41,7 +41,8 @@ export const invitation = {
   },
 
   // month is 1–12.
-  calendar: { year: 2026, month: 12, day: 30 },
+  // `endsAt` is used by the "Add to Google Calendar" button; the start is countdown.target.
+  calendar: { year: 2026, month: 12, day: 30, endsAt: '2026-12-30T21:00:00+08:00' },
 
   polaroids: ['/photos/polaroid-1.webp', '/photos/polaroid-2.webp'],
 
@@ -126,15 +127,10 @@ export const invitation = {
     description:
       'Your reply helps us prepare everything, from seating to catering, so every detail is ready for you. Kindly confirm your attendance before the deadline.',
     deadline: 'December 15, 2026',
-    // The Google Form's EMBED link: in Google Forms press Send, then the <> tab, and copy
-    // the src="…" part. It looks like
-    //   https://docs.google.com/forms/d/e/<long id>/viewform?embedded=true
-    // Not the …/edit link: that is the editor and guests cannot open it.
-    // In the form's settings keep "Limit to 1 response" and "Collect email addresses: Verified"
-    // OFF; both make guests sign in to Google, which fails inside the page.
-    formEmbedUrl: '',
-    // Google Forms does not resize itself. Raise this if the form is cut off.
-    formHeight: 1100,
+    // The Google Form's link for guests: in Google Forms press Send, then the link tab, and
+    // copy it (https://forms.gle/… or …/viewform). Not the …/edit link: that is the editor.
+    // Empty: the button shows as "coming soon" and cannot be tapped.
+    formUrl: '',
   },
 
   entourage: {

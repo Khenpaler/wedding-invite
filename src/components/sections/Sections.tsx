@@ -2,9 +2,9 @@
 
 import { useState, type ReactNode } from 'react'
 import { invitation } from '@/invitation'
-import { monthCells, monthName } from '@/lib/calendar'
+import { googleCalendarUrl, monthCells, monthName } from '@/lib/calendar'
 import { useCountdown } from '../hooks/useCountdown'
-import { buttonOutline, textLink } from '../classes'
+import { buttonFilled, buttonOutline, textLink } from '../classes'
 import Lightbox from '../Lightbox'
 import PhotoSlot from '../PhotoSlot'
 import Reveal from '../Reveal'
@@ -60,6 +60,15 @@ export function Welcome() {
   )
 }
 
+const [ceremony] = venue.venues
+const addToCalendarUrl = googleCalendarUrl({
+  title: `${names.text} Wedding`,
+  start: countdown.target,
+  end: calendar.endsAt,
+  details: schedule.items.map((item) => `${item.time}  ${item.label}`).join('\n'),
+  location: `${ceremony.name}, ${ceremony.address}`,
+})
+
 export function Calendar() {
   const cells = monthCells(calendar.year, calendar.month)
   return (
@@ -81,6 +90,19 @@ export function Calendar() {
           </span>
         ))}
       </div>
+      <a href={addToCalendarUrl} target="_blank" rel="noopener noreferrer" className={`${buttonOutline} mt-8`}>
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
+        </svg>
+        Add to Google Calendar
+      </a>
+      {/* The form is near the end; this lets a guest who already knows go straight there. */}
+      <p className="mt-5 text-sm">
+        <a href="#tour-rsvp" className={textLink}>
+          RSVP by {rsvp.deadline}
+        </a>
+      </p>
     </Section>
   )
 }
@@ -215,43 +237,44 @@ export function SaveTheDate() {
 export function Rsvp() {
   return (
     <Section title={rsvp.heading} className="bg-paper-2">
-      <p className="mx-auto max-w-prose leading-relaxed text-ink-muted">{rsvp.description}</p>
-      <p className="mt-4 text-sm tracking-widest text-accent">Please reply by {rsvp.deadline}</p>
-      <p className="mt-6 inline-flex items-center gap-2 text-sm text-ink-muted">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/google-forms.svg" alt="" width="13" height="18" />
-        Replies go through Google Forms
-      </p>
-      {rsvp.formEmbedUrl ? (
-        <>
-          <iframe
-            src={rsvp.formEmbedUrl}
-            title="RSVP form"
-            loading="lazy"
-            className="mt-6 w-full rounded-lg border border-rule bg-white"
-            style={{ height: rsvp.formHeight }}
-          />
-          <a href={rsvp.formEmbedUrl.replace('?embedded=true', '')} target="_blank" rel="noopener noreferrer" className={`mt-4 inline-block text-sm ${textLink}`}>
-            Form not showing? Open it in a new tab
-          </a>
-        </>
+      <p className="mx-auto max-w-prose text-[0.95rem] leading-relaxed text-ink-muted">{rsvp.description}</p>
+      <div className="mx-auto mt-6 rounded-lg border border-rule bg-paper px-4 py-3">
+        <p className="text-[0.65rem] uppercase tracking-[0.2em] text-ink-muted">Please reply by</p>
+        <p className="mt-1 font-display text-2xl text-accent">{rsvp.deadline}</p>
+      </div>
+      {rsvp.formUrl ? (
+        <a href={rsvp.formUrl} target="_blank" rel="noopener noreferrer" className={`${buttonFilled} mt-8 w-full py-3`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icons/google-forms.svg" alt="" width="11" height="15" />
+          Reply on Google Forms
+        </a>
       ) : (
-        <div className="mt-6 grid h-64 place-items-center rounded-md border border-dashed border-rule px-6 text-sm text-ink-muted">
-          Google Form goes here. Paste its embed link into rsvp.formEmbedUrl in src/invitation.ts.
-        </div>
+        <span aria-disabled="true" className={`${buttonFilled} pointer-events-none mt-8 w-full py-3 opacity-50`}>
+          RSVP form coming soon
+        </span>
       )}
     </Section>
   )
 }
 
+// Groups of 1-2 names sit two to a row; a group left alone on the last row is centred.
+let startsRow = true
+const entourageLayout = entourage.groups.map((group, i) => {
+  const wide = group.members.length > 2
+  const alone = !wide && startsRow && i === entourage.groups.length - 1
+  startsRow = wide || !startsRow
+  return { group, wide: wide || alone }
+})
+
 export function Entourage() {
   return (
     <Section title={entourage.title}>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-8">
-        {entourage.groups.map((group) => (
-          <div key={group.title} className={group.members.length > 2 ? 'col-span-2' : ''}>
-            <h3 className="text-xs uppercase tracking-[0.2em] text-accent">{group.title}</h3>
-            <ul className={`mt-2 space-y-1 font-display text-lg ${group.members.length > 2 ? 'grid grid-cols-2 gap-x-4' : ''}`}>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+        {entourageLayout.map(({ group, wide }) => (
+          <div key={group.title} className={wide ? 'col-span-2' : ''}>
+            <h3 className="text-[0.65rem] uppercase tracking-[0.18em] text-accent">{group.title}</h3>
+            {/* Long lists split in two columns; short ones (couples' names) stay on one line each. */}
+            <ul className={`mt-1 font-display text-[0.95rem] leading-snug text-ink ${group.members.length > 4 ? 'grid grid-cols-2 gap-x-3 gap-y-0.5' : 'space-y-0.5'}`}>
               {group.members.map((member) => (
                 <li key={member}>{member}</li>
               ))}
@@ -317,16 +340,6 @@ export function Faq() {
 }
 
 export function Closing() {
-  return (
-    <Cover photo={closing.photo} label="Closing photo" position="45% 50%">
-      <p className="font-display text-2xl font-light">{closing.title}</p>
-      <p className="mt-2 font-script text-5xl">{closing.names}</p>
-      <p className="mt-3 text-sm tracking-[0.3em]">{closing.date}</p>
-    </Cover>
-  )
-}
-
-export function CountdownSection() {
   const left = useCountdown(countdown.target)
   const units = left
     ? [
@@ -336,25 +349,32 @@ export function CountdownSection() {
         ['Seconds', left.seconds],
       ]
     : []
+  // The last screen. Words at the top, countdown at the bottom: the faces in the middle stay clear.
   return (
-    <Section>
-      <div className="flex justify-center gap-5" aria-live="off">
-        {units.map(([label, value]) => (
-          <div key={label}>
-            <p className="font-display text-4xl tabular-nums">{String(value).padStart(2, '0')}</p>
-            <p className="text-xs uppercase tracking-widest text-ink-muted">{label}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 font-script text-3xl text-accent">{countdown.label}</p>
-    </Section>
-  )
-}
-
-export function Footer() {
-  return (
-    <footer className="px-6 pb-24 text-center text-xs leading-relaxed text-ink-muted">
-      Google Maps and Google Forms are trademarks of Google LLC.
-    </footer>
+    <section className="relative flex min-h-[var(--screen-h)] flex-col items-center justify-between overflow-hidden pb-24 pt-14 text-center text-paper">
+      <PhotoSlot src={closing.photo} label="Closing photo" position="45% 50%" aspect="" className="!absolute inset-0 !rounded-none !border-0" />
+      <div className="absolute inset-x-0 top-0 h-2/5 bg-linear-to-b from-ink/75 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ink/80 to-transparent" />
+      <Reveal className="relative px-6">
+        <p className="font-display text-xl font-light leading-snug">{closing.title}</p>
+        <p className="mt-1 font-script text-4xl">{closing.names}</p>
+      </Reveal>
+      <Reveal className="relative px-6">
+        <p className="text-sm tracking-[0.3em]">{closing.date}</p>
+        {units.length > 0 && (
+          <>
+            <div className="mt-4 flex justify-center gap-4" aria-live="off">
+              {units.map(([label, value]) => (
+                <div key={label} className="min-w-14">
+                  <p className="font-display text-3xl tabular-nums">{String(value).padStart(2, '0')}</p>
+                  <p className="text-[0.6rem] uppercase tracking-widest text-paper/80">{label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 font-script text-2xl">{countdown.label}</p>
+          </>
+        )}
+      </Reveal>
+    </section>
   )
 }

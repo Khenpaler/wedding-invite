@@ -12,7 +12,7 @@ Everything is in `src/invitation.ts`: names, date, schedule, entourage, venues, 
 - **Icons:** `public/icons/` holds the Google Maps and Google Forms marks (CC0 drawings, trademarks of Google; see `icons-credits.json`).
 - **Cover:** `splash.image` is the still cover. `splash.video` is optional and plays once after the tap (mp4, muted). Leave both empty to use the drawn envelope.
 - **Music:** `public/music/song.mp3`. It is a placeholder: Bach's "Air", a public-domain US Air Force Strings recording copied from wedding-rsvp. Replace it with a track you have the right to publish.
-- **RSVP:** in Google Forms, press Send, open the `<>` tab and copy the `src` link (`…/viewform?embedded=true`) into `rsvp.formEmbedUrl`. Keep "Limit to 1 response" and verified email collection off, because both force guests to sign in to Google. Raise `rsvp.formHeight` if the form is cut off. Replies land in the form's Responses tab or its linked Sheet.
+- **RSVP:** in Google Forms, press Send, open the link tab and copy the link into `rsvp.formUrl`. The RSVP button opens it in a new tab. Replies land in the form's Responses tab or its linked Sheet.
 
 ## Commands
 

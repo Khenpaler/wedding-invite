@@ -116,7 +116,7 @@ export function LoveStory() {
             <PhotoSlot src={chapter.photo} label={chapter.title} aspect="aspect-[5/4]" position="center 30%" onOpen={() => setShown(i)} className="shadow-lg" />
             <div className="mt-5">
               <h3 className="font-display text-2xl leading-tight text-accent">{chapter.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{chapter.body}</p>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-ink-muted">{chapter.body}</p>
             </div>
           </li>
         ))}

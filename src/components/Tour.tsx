@@ -200,7 +200,7 @@ export default function Tour({ visible }: { visible: boolean }) {
   }
 
   return (
-    <div className="fixed bottom-20 right-4 z-30">
+    <div className="fixed bottom-4 right-4 z-30">
       {hint && (
         <div className="absolute right-full top-1/2 mr-3 flex -translate-y-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-rule bg-paper py-1 pl-4 pr-1 text-sm text-ink shadow-md motion-safe:animate-[tour-hint_0.4s_ease-out]">
           <button type="button" onClick={() => goTo(0)} className="py-1">

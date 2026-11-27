@@ -123,7 +123,7 @@ export default function MusicPlayer({ src, visible }: MusicPlayerProps) {
           onClick={toggle}
           aria-pressed={isPlaying}
           aria-label={isPlaying ? 'Pause music' : 'Play music'}
-          className="fixed bottom-4 right-4 z-30 shadow-md grid size-12 place-items-center rounded-full border border-rule bg-paper-2 text-ink transition-colors duration-150 hover:border-ink"
+          className="fixed bottom-20 right-4 z-30 shadow-md grid size-12 place-items-center rounded-full border border-rule bg-paper-2 text-ink transition-colors duration-150 hover:border-ink"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M9 18V6l10-2v12" />

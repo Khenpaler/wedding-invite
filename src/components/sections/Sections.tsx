@@ -36,17 +36,34 @@ function Cover({ photo, label, position, children }: { photo: string; label: str
 export function Hero() {
   return (
     <Cover photo={hero.photo} label="Main photo">
-      <p className="font-display text-4xl font-light">{hero.titleTop}</p>
-      <p className="font-script text-6xl leading-tight">{hero.titleBottom}</p>
-      <p className="mt-4 text-sm tracking-[0.3em]">{hero.date}</p>
+      <p className="font-display text-[2.6rem] font-light whitespace-nowrap">{hero.titleTop}</p>
+      <p className="font-script text-7xl leading-tight">{hero.titleBottom}</p>
+      <p className="mt-4 text-base tracking-[0.3em]">{hero.date}</p>
     </Cover>
+  )
+}
+
+/** "A & B" as two highlighted names with a small "&" between thin lines. */
+function CoupleNames({ text, nameClass, andClass, ruleClass }: { text: string; nameClass: string; andClass: string; ruleClass: string }) {
+  const [first, second] = text.split('&').map((name) => name.trim())
+  const rule = <span aria-hidden="true" className={`h-px w-12 ${ruleClass}`} />
+  return (
+    <span className="flex flex-col items-center">
+      <span className={`font-script leading-tight ${nameClass}`}>{first}</span>
+      <span className={`my-1 flex items-center gap-3 font-display text-2xl italic ${andClass}`}>
+        {rule}&amp;{rule}
+      </span>
+      <span className={`font-script leading-tight ${nameClass}`}>{second}</span>
+    </span>
   )
 }
 
 export function Names() {
   return (
     <Section>
-      <h1 className="font-script text-6xl leading-tight text-accent">{names.text}</h1>
+      <h1 className="text-accent">
+        <CoupleNames text={names.text} nameClass="text-7xl" andClass="text-ink-muted" ruleClass="bg-rule" />
+      </h1>
       <p className="mt-2 font-display text-xl uppercase tracking-[0.25em] text-ink-muted">{names.subtitle}</p>
     </Section>
   )
@@ -90,17 +107,18 @@ export function Calendar() {
           </span>
         ))}
       </div>
-      <a href={addToCalendarUrl} target="_blank" rel="noopener noreferrer" className={`${buttonOutline} mt-8`}>
-        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2" />
-          <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
-        </svg>
-        Add to Google Calendar
-      </a>
       {/* The form is near the end; this lets a guest who already knows go straight there. */}
+      <a href="#tour-rsvp" className={`${buttonFilled} mt-8 min-w-64 !py-3.5 !text-base tracking-wide`}>
+        RSVP by {rsvp.deadline}
+      </a>
+      {/* Optional for the guest, so a quiet link rather than a second button. */}
       <p className="mt-5 text-sm">
-        <a href="#tour-rsvp" className={textLink}>
-          RSVP by {rsvp.deadline}
+        <a href={addToCalendarUrl} target="_blank" rel="noopener noreferrer" className={`${textLink} inline-flex items-center gap-1.5`}>
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
+          </svg>
+          Add to Google Calendar
         </a>
       </p>
     </Section>
@@ -357,7 +375,9 @@ export function Closing() {
       <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-ink/80 to-transparent" />
       <Reveal className="relative px-6">
         <p className="font-display text-xl font-light leading-snug">{closing.title}</p>
-        <p className="mt-1 font-script text-4xl">{closing.names}</p>
+        <p className="mt-2">
+          <CoupleNames text={closing.names} nameClass="text-4xl" andClass="!my-0 !text-base text-paper/85" ruleClass="bg-paper/50" />
+        </p>
       </Reveal>
       <Reveal className="relative px-6">
         <p className="text-sm tracking-[0.3em]">{closing.date}</p>

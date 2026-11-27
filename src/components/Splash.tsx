@@ -28,13 +28,6 @@ export default function Splash({ image, video, buttonLabel, sound, initials, nam
       className="fixed inset-0 z-40 overflow-hidden bg-paper-2 transition-opacity"
       style={{ opacity: stage === 'fading' ? 0 : 1, transitionDuration: `${fadeMs}ms` }}
     >
-      {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
-      ) : (
-        <DrawnEnvelope initials={initials} names={names} date={date} opening={stage !== 'closed'} />
-      )}
-
       {video && (
         <video
           ref={videoRef}
@@ -45,10 +38,22 @@ export default function Splash({ image, video, buttonLabel, sound, initials, nam
           preload="auto"
           onEnded={fade}
           onError={onVideoError}
-          // Always shown: until it plays it displays its poster (the cover picture), so the
-          // first frame appears the instant play() starts, with no fade to wait for.
+          // Always shown, under the cover: it is already playing while the cover fades away.
           className="absolute inset-0 size-full object-cover"
         />
+      )}
+
+      {/* Above the video: on the tap it fades out while the video starts underneath. */}
+      {image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={image}
+          alt=""
+          className="absolute inset-0 size-full object-cover transition-opacity duration-1000 ease-out"
+          style={{ opacity: video && stage !== 'closed' ? 0 : 1 }}
+        />
+      ) : (
+        <DrawnEnvelope initials={initials} names={names} date={date} opening={stage !== 'closed'} />
       )}
 
       {stage === 'closed' && (

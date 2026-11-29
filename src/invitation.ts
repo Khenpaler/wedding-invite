@@ -75,7 +75,7 @@ export const invitation = {
   dressCode: {
     title: 'Attire & Color Motif',
     body: 'We would love to see you in your formal attire. We encourage you to dress in our wedding colors.',
-    photo: '/photos/attire.webp',
+    photo: '/photos/attire.jpg',
     blocks: [
       {
         audience: 'Entourage',

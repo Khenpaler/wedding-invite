@@ -130,7 +130,7 @@ export const invitation = {
     // The Google Form's link for guests: in Google Forms press Send, then the link tab, and
     // copy it (https://forms.gle/… or …/viewform). Not the …/edit link: that is the editor.
     // Empty: the button shows as "coming soon" and cannot be tapped.
-    formUrl: '',
+    formUrl: 'https://forms.gle/zT6Wyf36MW4r5X3T7',
   },
 
   entourage: {
